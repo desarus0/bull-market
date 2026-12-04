@@ -26,6 +26,5 @@ export const STOCKS: Stock[] = [
 
     // Consumer Tech
     { symbol: "AAPL", name: "Apple Inc.", category: "Consumer Tech" },
-    { symbol: "TSLA", name: "Tesla, Inc.", category: "Consumer Tech" },
     { symbol: "NFLX", name: "Netflix, Inc.", category: "Consumer Tech" },
 ];
