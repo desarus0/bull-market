@@ -1,4 +1,5 @@
 import { STOCKS } from "@/lib/stocks";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -7,7 +8,9 @@ export default function Home() {
       <ul>
         {STOCKS.map((stock) => (
           <li key={stock.symbol}>
-            {stock.name} ({stock.symbol}) - {stock.category}
+            <Link href={`/stock/${stock.symbol}`}>
+              {stock.name} ({stock.symbol}) - {stock.category}
+            </Link>
           </li>
         ))}
       </ul>
