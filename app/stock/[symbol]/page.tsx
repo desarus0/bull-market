@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { getOverview, getDailyPrices } from "@/lib/alphavantage";
-import { formatPrice, formatVolume, formatPercent, changeColor } from "@/lib/format";
+import { getOverview, getDailyPrices, CompanyOverview } from "@/lib/alphavantage";
+import { formatPrice, formatVolume, formatPercent, changeColor, displayValue, formatMarketCap } from "@/lib/format";
 import { notFound } from "next/navigation";
 import { STOCKS } from "@/lib/stocks";
 
@@ -12,33 +12,52 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
     const stock = STOCKS.find((s) => s.symbol === symbol);
     if (!stock) notFound();
 
-    // const overview = await getOverview(symbol);
+    let overview: CompanyOverview | null = null;
+    try {
+        overview = await getOverview(symbol);
+    } catch {
+        // fall back to N/A so page doesn't crash
+    }
+
+    // no need for a catch since error page handles it already
     const prices = await getDailyPrices(symbol);
     return (
         <main>
             <h1>Stock Details for {symbol}</h1>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Close</th>
-                        <th>Volume</th>
-                        <th>Change</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {prices.map((price) => (
-                        <tr key={price.date}>
-                            <td>{price.date}</td>
-                            <td>{formatPrice(price.close)}</td>
-                            <td>{formatVolume(price.volume)}</td>
-                            <td className={changeColor(price.changePercent)}>
-                                {formatPercent(price.changePercent)}
-                            </td>
+            <p>Name: {overview?.Name ?? stock.name}</p>
+            <p>Asset Type: {displayValue(overview?.AssetType)}</p>
+            <p>Exchange: {displayValue(overview?.Exchange)}</p>
+            <p>Sector: {displayValue(overview?.Sector)}</p>
+            <p>Industry: {displayValue(overview?.Industry)}</p>
+            <p>Market Cap: {formatMarketCap(overview?.MarketCapitalization)}</p>
+            <p>Description: {displayValue(overview?.Description)}</p>
+            {/* no history or brand new listing */}
+            {prices.length === 0 ? (
+                <p>No price history available.</p>
+            ) : (
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Close</th>
+                            <th>Volume</th>
+                            <th>Change</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {prices.map((price) => (
+                            <tr key={price.date}>
+                                <td>{price.date}</td>
+                                <td>{formatPrice(price.close)}</td>
+                                <td>{formatVolume(price.volume)}</td>
+                                <td className={changeColor(price.changePercent)}>
+                                    {formatPercent(price.changePercent)}
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            )}
         </main>
     );
 }
