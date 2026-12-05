@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import NumberFlow from "@number-flow/react";
 import PriceChart from "@/components/PriceChart";
 import type { DailyPrice } from "@/lib/alphavantage";
-import { formatPrice, formatPercent, formatPriceChange, changeColor } from "@/lib/format";
+import { formatPercent, formatPriceChange, changeColor } from "@/lib/format";
 
 // big price + change line + chart, so hovering the chart can update the price
 export default function PriceSection({ prices }: { prices: DailyPrice[] }) {
@@ -15,9 +16,9 @@ export default function PriceSection({ prices }: { prices: DailyPrice[] }) {
 
     return (
         <>
-            {/* price for the shown day */}
+            {/* price for the shown day, digits roll to the new value */}
             <div className="mt-6 text-5xl font-extralight tracking-tight tabular-nums md:text-6xl">
-                {formatPrice(shown.close)}
+                <NumberFlow value={shown.close} format={{ style: "currency", currency: "USD" }} />
             </div>
 
             {/* daily change and date */}
