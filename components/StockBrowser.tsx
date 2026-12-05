@@ -5,6 +5,7 @@ import StockCard from "@/components/StockCard";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Search } from "lucide-react";
 
 // unique categories from the stock list, with "All" first
 const categories = ["All", ...new Set(STOCKS.map((s) => s.category))];
@@ -23,34 +24,39 @@ export default function StockBrowser() {
 
     return (
         <div>
-            {/* category filter buttons */}
-            <ToggleGroup
-                value={[category]} // toggle group uses an array, so wrap the one selected category
-                onValueChange={(value) => {
-                    // ignore clicking the selected button again so one is always selected
-                    if (value.length > 0) setCategory(value[0]);
-                }}
-                variant="outline"
-                className="mb-4 flex-wrap"
-            >
-                {categories.map((c) => (
-                    <ToggleGroupItem
-                        key={c}
-                        value={c}
-                        className="rounded-full px-4 aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-foreground" // cyan when selected
-                    >
-                        {c}
-                    </ToggleGroupItem>
-                ))}
-            </ToggleGroup>
-
-            <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search symbol or company"
-                className="mb-6 h-10 max-w-sm"
-                aria-label="Search stocks"
-            />
+            <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                {/* category filter buttons */}
+                <ToggleGroup
+                    value={[category]} // toggle group uses an array, so wrap the one selected category
+                    onValueChange={(value) => {
+                        // ignore clicking the selected button again so one is always selected
+                        if (value.length > 0) setCategory(value[0]);
+                    }}
+                    variant="outline"
+                    className="flex-wrap"
+                >
+                    {categories.map((c) => (
+                        <ToggleGroupItem
+                            key={c}
+                            value={c}
+                            className="rounded-full px-4 aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-foreground" // cyan when selected
+                        >
+                            {c}
+                        </ToggleGroupItem>
+                    ))}
+                </ToggleGroup>
+                
+                <div className="relative w-full md:w-64">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+                    <Input
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="Search symbol or company"
+                        className="h-10 rounded-full pl-9"
+                        aria-label="Search stocks"
+                    />
+                </div>
+            </div>
             {filtered.length === 0 ? (
                 <p className="py-16 text-center text-muted-foreground">
                     No stocks match “{query}”.
