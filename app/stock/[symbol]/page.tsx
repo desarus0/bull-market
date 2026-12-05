@@ -7,6 +7,7 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@
 import PriceSection from "@/components/PriceSection";
 import BullLoader from "@/components/BullLoader";
 import StockLogo from "@/components/StockLogo";
+import BrowseAllButton from "@/components/BrowseAllButton";
 
 async function StockDetails({ params }: { params: Promise<{ symbol: string }> }) {
     const { symbol: rawSymbol } = await params;
@@ -72,18 +73,21 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
                     {prices.length > 0 && <PriceSection prices={prices} />}
                 </div>
 
-                {/* snapshot panel */}
-                <aside className="rounded-xl border border-border bg-card">
-                    <div className="border-b border-border px-6 py-4 font-semibold">Snapshot</div>
-                    <div className="px-6 py-2">
-                        {snapshot.map((row) => (
-                            <div key={row.label} className="flex justify-between py-3 text-sm">
-                                <span className="text-muted-foreground">{row.label}</span>
-                                <span className={`font-medium tabular-nums ${row.color ?? ""}`}>{row.value}</span>
-                            </div>
-                        ))}
-                    </div>
-                </aside>
+                {/* snapshot panel + back to the stock list */}
+                <div className="flex flex-col gap-4">
+                    <aside className="rounded-xl border border-border bg-card">
+                        <div className="border-b border-border px-6 py-4 font-semibold">Snapshot</div>
+                        <div className="px-6 py-2">
+                            {snapshot.map((row) => (
+                                <div key={row.label} className="flex justify-between py-3 text-sm">
+                                    <span className="text-muted-foreground">{row.label}</span>
+                                    <span className={`font-medium tabular-nums ${row.color ?? ""}`}>{row.value}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </aside>
+                    <BrowseAllButton />
+                </div>
             </div>
 
             {/* about the company */}

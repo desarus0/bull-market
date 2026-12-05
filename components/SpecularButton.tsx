@@ -262,7 +262,10 @@ const SpecularButton = ({
     disabled
   };
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+  // keep the latest settings in the ref after each render (refs can't be written during render)
+  useEffect(() => {
+    settingsRef.current = settings;
+  });
 
   useEffect(() => {
     const button = buttonRef.current;
