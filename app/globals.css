@@ -1,25 +1,105 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #080d0e;
-  --foreground: #f7fbfb;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* fonts (loaded in app/layout.tsx with next/font) */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-unbounded);
-  --color-surface: #111718;
-  --color-muted: #838c8e;
-  --color-accent: #0ce2f2;
+
+  /* bullmarket extras: price up / price down */
   --color-gain: #00c805;
   --color-loss: #ff5000;
+
+  /* shadcn color tokens -> values come from :root below */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+/* bullmarket palette (always dark) */
+:root {
+  --background: #080d0e;          /* page */
+  --foreground: #f7fbfb;          /* main text */
+  --card: #111718;                /* cards, panels */
+  --card-foreground: #f7fbfb;
+  --popover: #111718;
+  --popover-foreground: #f7fbfb;
+  --primary: #0ce2f2;             /* cyan brand accent */
+  --primary-foreground: #080d0e;
+  --secondary: #1a2224;
+  --secondary-foreground: #f7fbfb;
+  --muted: #151c1d;               /* subtle boxes, loading skeletons */
+  --muted-foreground: #838c8e;    /* grey secondary text */
+  --accent: #182123;              /* hover background */
+  --accent-foreground: #f7fbfb;
+  --destructive: #ff5000;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 14%);
+  --ring: #0ce2f2;
+  --chart-1: #0ce2f2;
+  --chart-2: #00c805;
+  --chart-3: #ff5000;
+  --chart-4: #838c8e;
+  --chart-5: #f7fbfb;
+  --radius: 0.75rem;
+  --sidebar: #111718;
+  --sidebar-foreground: #f7fbfb;
+  --sidebar-primary: #0ce2f2;
+  --sidebar-primary-foreground: #080d0e;
+  --sidebar-accent: #182123;
+  --sidebar-accent-foreground: #f7fbfb;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #0ce2f2;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }

@@ -14,11 +14,11 @@ export function formatPercent(value: number | null): string {
 }
 
 export function changeColor(value: number | null): string {
-    if (value === null) return "text-muted"; // no applicable value to compare to
+    if (value === null) return "text-muted-foreground"; // no applicable value to compare to
     if (value > 0) return "text-gain"; // positive change in %
     if (value < 0) return "text-loss"; // negative change in %
 
-    return "text-muted"; // no change in %
+    return "text-muted-foreground"; // no change in %
 }
 
 export function displayValue(value: string | undefined): string {

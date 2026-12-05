@@ -8,7 +8,7 @@ export default function Header() {
                 <Link href="/" className="flex items-center gap-4">
                     <Image src="/bull.svg" alt="" width={44} height={44} />
                     <span className="font-heading text-2xl tracking-tight">
-                        <span className="text-accent">bull</span>market
+                        <span className="text-primary">bull</span>market
                     </span>
                 </Link>
             </div>
