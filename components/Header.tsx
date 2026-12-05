@@ -1,0 +1,17 @@
+import Link from "next/link";
+import Image from "next/image";
+
+export default function Header() {
+    return (
+        <header className="border-b border-white/10">
+            <div className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
+                <Link href="/" className="flex items-center gap-4">
+                    <Image src="/bull.svg" alt="" width={44} height={44} />
+                    <span className="font-heading text-2xl tracking-tight">
+                        <span className="text-accent">bull</span>market
+                    </span>
+                </Link>
+            </div>
+        </header>
+    );
+}
