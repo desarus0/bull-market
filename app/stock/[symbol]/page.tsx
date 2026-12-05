@@ -24,10 +24,30 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
         // fall back to N/A so page doesn't crash
     }
 
+    const latest = prices[0]; // most recent trading day
+
     return (
-        <main>
-            <h1>Stock Details for {symbol}</h1>
-            <p>Name: {overview?.Name ?? stock.name}</p>
+        <main className="mx-auto w-full max-w-300 px-6 py-10">
+            <h1 className="text-3xl font-medium tracking-tight">{symbol}</h1>
+            <p className="mt-1 text-muted-foreground">{overview?.Name ?? stock.name}</p>
+
+            {/* latest close price */}
+            {latest && (
+                <div className="mt-6 text-5xl font-extralight tracking-tight md:text-6xl">
+                    {formatPrice(latest.close)}
+                </div>
+            )}
+
+            {/* daily change and date */}
+            {latest && (
+                <div className="mt-2 flex gap-2 text-sm">
+                    <span className={`font-semibold ${changeColor(latest.changePercent)}`}>
+                        {formatPercent(latest.changePercent)}
+                    </span>
+                    <span className="text-muted-foreground">Last close: {latest.date}</span>
+                </div>
+            )}
+
             <p>Asset Type: {displayValue(overview?.AssetType)}</p>
             <p>Exchange: {displayValue(overview?.Exchange)}</p>
             <p>Sector: {displayValue(overview?.Sector)}</p>
