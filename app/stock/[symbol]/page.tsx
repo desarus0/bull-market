@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import { getOverview, getDailyPrices, CompanyOverview } from "@/lib/alphavantage";
-import { formatPrice, formatVolume, formatPercent, changeColor, displayValue, formatMarketCap, formatPriceChange } from "@/lib/format";
+import { formatPrice, formatVolume, formatPercent, changeColor, displayValue, formatMarketCap } from "@/lib/format";
 import { notFound } from "next/navigation";
 import { STOCKS } from "@/lib/stocks";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
-import PriceChart from "@/components/PriceChart"
+import PriceSection from "@/components/PriceSection";
 import BullLoader from "@/components/BullLoader";
 import StockLogo from "@/components/StockLogo";
 
@@ -29,9 +29,6 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
     }
 
     const latest = prices[0]; // most recent trading day
-
-    const previous = prices[1]
-    const changeAmount = latest && previous ? latest.close - previous.close : null; // dollar change amount
 
     // highest and lowest close over the loaded history
     const closes = prices.map((p) => p.close);
@@ -71,24 +68,8 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
                         </div>
                     </div>
 
-                    {/* latest close price */}
-                    {latest && (
-                        <div className="mt-6 text-5xl font-extralight tracking-tight md:text-6xl">
-                            {formatPrice(latest.close)}
-                        </div>
-                    )}
-
-                    {/* daily change and date */}
-                    {latest && (
-                        <div className="mt-2 flex gap-2 text-sm">
-                            <span className={`font-semibold ${changeColor(latest.changePercent)}`}>
-                                {formatPriceChange(changeAmount)} ({formatPercent(latest.changePercent)})
-                            </span>
-                            <span className="text-muted-foreground">Last close: {latest.date}</span>
-                        </div>
-                    )}
-
-                    {prices.length > 0 && <PriceChart prices={prices} />}
+                    {/* price, change and chart */}
+                    {prices.length > 0 && <PriceSection prices={prices} />}
                 </div>
 
                 {/* snapshot panel */}
