@@ -59,7 +59,7 @@ NumberFlow.
 ## Limitations
 
 - Alpha Vantage's free tier allows 25 requests a day and about 1 per second, shared by every
-  visitor. If the limit is reached, stock pages show a retry message until it resets..
+  visitor. If the limit is reached, stock pages show a retry message until it resets.
 - Prices are daily closes, not real-time, and cover the last 100 trading days.
 
 ## Running locally
