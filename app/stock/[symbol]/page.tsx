@@ -4,6 +4,8 @@ import { formatPrice, formatVolume, formatPercent, changeColor, displayValue, fo
 import { notFound } from "next/navigation";
 import { STOCKS } from "@/lib/stocks";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
+import PriceChart from "@/components/PriceChart"
+import BullLoader from "@/components/BullLoader";
 
 async function StockDetails({ params }: { params: Promise<{ symbol: string }> }) {
     const { symbol: rawSymbol } = await params;
@@ -61,6 +63,8 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
                 </div>
             )}
 
+            {prices.length > 0 && <PriceChart prices={prices} />}
+
             {/* about the company */}
             <h2 className="mt-12 border-b border-border pb-3 text-2xl font-light">About {symbol}</h2>
             <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">
@@ -114,7 +118,7 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
 
 export default function StockPage({ params }: { params: Promise<{ symbol: string }> }) {
     return (
-        <Suspense fallback={<p>Loading...</p>}>
+        <Suspense fallback={<BullLoader />}>
             <StockDetails params={params} />            
         </Suspense>
     );
