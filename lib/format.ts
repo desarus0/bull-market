@@ -33,3 +33,8 @@ export function formatMarketCap(value: string | undefined): string {
 
     return num.toLocaleString("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 });
 }
+
+export function formatPriceChange(value: number | null): string {
+    if (value === null) return "N/A";
+    return value.toLocaleString("en-US", { style: "currency", currency: "USD", signDisplay: "exceptZero" });
+}

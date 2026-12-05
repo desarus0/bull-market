@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { getOverview, getDailyPrices, CompanyOverview } from "@/lib/alphavantage";
-import { formatPrice, formatVolume, formatPercent, changeColor, displayValue, formatMarketCap } from "@/lib/format";
+import { formatPrice, formatVolume, formatPercent, changeColor, displayValue, formatMarketCap, formatPriceChange } from "@/lib/format";
 import { notFound } from "next/navigation";
 import { STOCKS } from "@/lib/stocks";
 
@@ -26,6 +26,18 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
 
     const latest = prices[0]; // most recent trading day
 
+    const previous = prices[1]
+    const changeAmount = latest && previous ? latest.close - previous.close : null; // dollar change amount
+
+    const stats = [
+        { label: "Symbol", value: symbol },
+        { label: "Asset type", value: displayValue(overview?.AssetType) },
+        { label: "Exchange", value: displayValue(overview?.Exchange) },
+        { label: "Sector", value: displayValue(overview?.Sector) },
+        { label: "Industry", value: displayValue(overview?.Industry) },
+        { label: "Market cap", value: formatMarketCap(overview?.MarketCapitalization) },
+    ];
+
     return (
         <main className="mx-auto w-full max-w-300 px-6 py-10">
             <h1 className="text-3xl font-medium tracking-tight">{symbol}</h1>
@@ -42,18 +54,29 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
             {latest && (
                 <div className="mt-2 flex gap-2 text-sm">
                     <span className={`font-semibold ${changeColor(latest.changePercent)}`}>
-                        {formatPercent(latest.changePercent)}
+                        {formatPriceChange(changeAmount)} ({formatPercent(latest.changePercent)})
                     </span>
                     <span className="text-muted-foreground">Last close: {latest.date}</span>
                 </div>
             )}
 
-            <p>Asset Type: {displayValue(overview?.AssetType)}</p>
-            <p>Exchange: {displayValue(overview?.Exchange)}</p>
-            <p>Sector: {displayValue(overview?.Sector)}</p>
-            <p>Industry: {displayValue(overview?.Industry)}</p>
-            <p>Market Cap: {formatMarketCap(overview?.MarketCapitalization)}</p>
-            <p>Description: {displayValue(overview?.Description)}</p>
+            {/* about the company */}
+            <h2 className="mt-12 border-b border-border pb-3 text-2xl font-light">About {symbol}</h2>
+            <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">
+                {displayValue(overview?.Description)}
+            </p>
+
+            {/* key statistics */}
+            <h2 className="mt-12 border-b border-border pb-3 text-2xl font-light">{symbol} Key Statistics</h2>
+            <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4">
+                {stats.map((s) => (
+                    <div key={s.label}>
+                        <div className="text-sm font-semibold">{s.label}</div>
+                        <div className="mt-1 text-sm text-muted-foreground">{s.value}</div>
+                    </div>
+                ))}
+            </div>
+
             {/* no history or brand new listing */}
             {prices.length === 0 ? (
                 <p>No price history available.</p>
