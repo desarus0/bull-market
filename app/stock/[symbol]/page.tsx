@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { getOverview, getDailyPrices } from "@/lib/alphavantage";
+import { formatPrice, formatVolume, formatPercent, changeColor } from "@/lib/format";
 
 async function StockDetails({ params }: { params: Promise<{ symbol: string }> }) {
     const { symbol } = await params;
@@ -21,9 +22,11 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
                     {prices.map((price) => (
                         <tr key={price.date}>
                             <td>{price.date}</td>
-                            <td>{price.close}</td>
-                            <td>{price.volume}</td>
-                            <td>{price.changePercent}</td>
+                            <td>{formatPrice(price.close)}</td>
+                            <td>{formatVolume(price.volume)}</td>
+                            <td className={changeColor(price.changePercent)}>
+                                {formatPercent(price.changePercent)}
+                            </td>
                         </tr>
                     ))}
                 </tbody>
