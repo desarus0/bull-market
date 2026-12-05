@@ -15,6 +15,7 @@ export type DailyPrice = {
     date: string;
     close: number;
     volume: number;
+    changePercent: number | null;
 };
 
 export async function getOverview(symbol: string): Promise<CompanyOverview> {
@@ -64,11 +65,17 @@ export async function getDailyPrices(symbol: string): Promise<DailyPrice[]> {
 
     // turn date objects into [date, day] pairs so we can map over it,
     // then build one { date, close, volume } object per day
-    return Object.entries(series).map(([date, day]) => ({
+    const prices = Object.entries(series).map(([date, day]) => ({
         date,
         close: Number(day["4. close"]),
         volume: Number(day["5. volume"])
     }));
+
+    return prices.map((price, i) => {
+        const prev = prices[i + 1];
+        const changePercent = prev ? ((price.close - prev.close)/prev.close) * 100 : null;
+        return { ...price, changePercent };
+    });
 }
 
 
