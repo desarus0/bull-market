@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <a href="https://bullmarket.justingu.me">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/wordmark-dark.png" />
+      <source media="(prefers-color-scheme: light)" srcset="docs/images/wordmark-light.png" />
+      <img src="docs/images/wordmark-light.png" alt="bullmarket" height="72" />
+    </picture>
+  </a>
+</p>
+<p align="center">
+  <a href="https://bullmarket.justingu.me"><img src="https://img.shields.io/badge/demo-bullmarket.justingu.me-0ce2f2" alt="Live demo"></a>
+  <img src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/deployed%20on-Vercel-000000?logo=vercel" alt="Deployed on Vercel">
+</p>
 
-## Getting Started
+Bull Market is a stock tracker I built for the TensorWave SWE take-home. It shows
+15 tech stocks, and each one has a page with its daily closing prices, volume, percent change, a
+price chart and company details, all from the [Alpha Vantage](https://www.alphavantage.co) API.
 
-First, run the development server:
+## Demo
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Visit [bullmarket.justingu.me](https://bullmarket.justingu.me), filter or search the list, and
+pick a ticker. On a stock page, move your mouse along the chart to see the price on each day, and
+switch between 1W, 1M, 3M and All.
+
+## Features
+
+- **Home page:** 15 stocks as cards with company logos, category filters, search, a scrolling
+  ticker strip and an animated hero background.
+- **Stock page:** the latest close with its dollar and percent change, a line chart that turns
+  green or red with the trend, and a snapshot of last close, day change, volume and the high and
+  low for the period.
+- **Company details:** symbol, asset type, name, description, exchange, sector, industry and
+  market cap, showing "N/A" when a field isn't available.
+- **Price history:** a table of every trading day with date, close, volume and percent change
+  from the previous day.
+- **Loading and errors:** an animated bull loader while data loads, a retry page if the API
+  fails, and a not-found page for unknown tickers.
+- **Responsive:** works on phones, tablets and desktops.
+
+## How it works
+
+```
+browser ──> Next.js server ──> "use cache: remote" ──> Alpha Vantage
+            (server components)  shared cache           TIME_SERIES_DAILY
+            API key stays here   prices: hours          OVERVIEW
+                                 overview: days
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The home page has no API calls, so it's built ahead of time and loads instantly. Stock pages
+fetch on the server, so the API key never reaches the browser, and stream in behind the loader.
+Responses are kept in a shared cache on Vercel, so each stock costs about one request per cache
+period no matter how many people visit.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4. UI pieces come from
+shadcn/ui, Magic UI and React Bits, charts from Recharts, and the rolling price digits from
+NumberFlow.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Limitations
 
-## Learn More
+- Alpha Vantage's free tier allows 25 requests a day and about 1 per second, shared by every
+  visitor. If the limit is reached, stock pages show a retry message until it resets..
+- Prices are daily closes, not real-time, and cover the last 100 trading days.
 
-To learn more about Next.js, take a look at the following resources:
+## Running locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+git clone https://github.com/desarus0/bull-market.git
+cd bull-market
+npm install
+cp .env.example .env.local   # then add your key
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Get a free API key at [alphavantage.co/support](https://www.alphavantage.co/support/#api-key)
+and set it as `ALPHAVANTAGE_API_KEY` in `.env.local`. The app runs at http://localhost:3000.
 
-## Deploy on Vercel
+## Credits
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Market data from [Alpha Vantage](https://www.alphavantage.co).
+<a href="https://www.flaticon.com/free-icons/bull" title="bull icons">Bull icons created by Magnific - Flaticon</a>.
+Company logos from [Simple Icons](https://simpleicons.org) (CC0) and
+[Wikimedia Commons](https://commons.wikimedia.org); all logos are trademarks of their owners.
+Components from [shadcn/ui](https://ui.shadcn.com), [Magic UI](https://magicui.design) (Magic
+Card, Marquee) and [React Bits](https://reactbits.dev) (Threads, Specular Button), with
+[NumberFlow](https://number-flow.barvian.me), [Recharts](https://recharts.org),
+[Lucide](https://lucide.dev) and [React Icons](https://react-icons.github.io/react-icons).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by [Justin Gu](https://www.linkedin.com/in/justinguu).
