@@ -1,13 +1,12 @@
 import Link from "next/link";
 import type { Stock } from "@/lib/stocks";
+import StockLogo from "@/components/StockLogo";
 
 export default function StockCard({ stock }: { stock: Stock }) {
     return (
         <Link href={`/stock/${stock.symbol}`} className="flex flex-col gap-5 rounded-2xl border border-white/10 bg-white/3 p-5 transition hover:border-accent/50 hover:-translate-y-0.5">
             <div className="flex items-center justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-foreground text-sm font-semibold text-background">
-                    {stock.symbol.slice(0, 2)}
-                </div>
+                <StockLogo symbol={stock.symbol} />
                 <span className="text-muted-foreground" aria-hidden="true">↗</span>
             </div>
             <div className="text-[26px] font-light">{stock.symbol}</div>
