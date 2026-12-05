@@ -20,7 +20,7 @@ export type DailyPrice = {
 
 export async function getOverview(symbol: string): Promise<CompanyOverview> {
     // cache results
-    "use cache";
+    "use cache: remote"; // shared cache across all servers (vercel), so fewer api calls
     cacheLife("days");
 
     const apiKey = process.env.ALPHAVANTAGE_API_KEY;
@@ -42,7 +42,7 @@ export async function getOverview(symbol: string): Promise<CompanyOverview> {
 
 export async function getDailyPrices(symbol: string): Promise<DailyPrice[]> {
     // cache results
-    "use cache";
+    "use cache: remote"; // shared cache across all servers (vercel), so fewer api calls
     cacheLife("hours");
 
     const apiKey = process.env.ALPHAVANTAGE_API_KEY;

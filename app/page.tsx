@@ -16,7 +16,7 @@ export default function Home() {
         </div>
 
         <h1 className="text-5xl md:text-7xl font-extralight tracking-tight leading-none">Watch the <span className="text-primary">bulls</span> (and the bears).</h1>
-        <p className="mt-6 max-w-xl text-lg text-muted-foreground">A stock tracker built for TensorWave take-home. Daily prices and company details for 15 tech stocks, from Alpha Vantage.</p>
+        <p className="mt-6 max-w-xl text-lg text-muted-foreground">A stock tracker built for the TensorWave take-home. Daily prices and company details for 15 tech stocks, from Alpha Vantage.</p>
       </section>
       {/* scrolling ticker strip */}
       <Marquee pauseOnHover className="mb-10 border-y border-border py-4 [--duration:45s]">
