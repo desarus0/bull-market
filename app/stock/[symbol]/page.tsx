@@ -6,6 +6,7 @@ import { STOCKS } from "@/lib/stocks";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import PriceChart from "@/components/PriceChart"
 import BullLoader from "@/components/BullLoader";
+import StockLogo from "@/components/StockLogo";
 
 async function StockDetails({ params }: { params: Promise<{ symbol: string }> }) {
     const { symbol: rawSymbol } = await params;
@@ -43,8 +44,13 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
 
     return (
         <main className="mx-auto w-full max-w-300 px-6 py-10">
-            <h1 className="text-3xl font-medium tracking-tight">{symbol}</h1>
-            <p className="mt-1 text-muted-foreground">{overview?.Name ?? stock.name}</p>
+            <div className="flex items-center gap-4">
+            <StockLogo symbol={symbol} />
+                <div>
+                    <h1 className="text-3xl font-medium tracking-tight">{symbol}</h1>
+                    <p className="mt-1 text-muted-foreground">{overview?.Name ?? stock.name}</p>
+                </div>
+            </div>
 
             {/* latest close price */}
             {latest && (
