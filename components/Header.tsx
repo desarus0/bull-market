@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import GitHubButton from "@/components/GitHubButton";
 
 export default function Header() {
     return (
@@ -11,6 +12,9 @@ export default function Header() {
                         <span className="text-primary">bull</span>market
                     </span>
                 </Link>
+
+                {/* link to the source code */}
+                <GitHubButton />
             </div>
         </header>
     );
