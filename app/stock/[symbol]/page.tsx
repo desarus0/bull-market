@@ -3,6 +3,7 @@ import { getOverview, getDailyPrices, CompanyOverview } from "@/lib/alphavantage
 import { formatPrice, formatVolume, formatPercent, changeColor, displayValue, formatMarketCap, formatPriceChange } from "@/lib/format";
 import { notFound } from "next/navigation";
 import { STOCKS } from "@/lib/stocks";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 
 async function StockDetails({ params }: { params: Promise<{ symbol: string }> }) {
     const { symbol: rawSymbol } = await params;
@@ -77,32 +78,35 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
                 ))}
             </div>
 
+            {/* price history */}
+            <h2 className="mt-12 border-b border-border pb-3 text-2xl font-light">{symbol} Price History</h2>
+
             {/* no history or brand new listing */}
             {prices.length === 0 ? (
-                <p>No price history available.</p>
+                <p className="mt-6 text-muted-foreground">No price history available.</p>
             ) : (
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Close</th>
-                            <th>Volume</th>
-                            <th>Change</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+                <Table className="mt-4 tabular-nums">
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead className="text-xs uppercase tracking-wider text-muted-foreground">Date</TableHead>
+                            <TableHead className="text-xs uppercase tracking-wider text-muted-foreground text-right">Close</TableHead>
+                            <TableHead className="text-xs uppercase tracking-wider text-muted-foreground text-right">Volume</TableHead>
+                            <TableHead className="text-xs uppercase tracking-wider text-muted-foreground text-right">Change</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
                         {prices.map((price) => (
-                            <tr key={price.date}>
-                                <td>{price.date}</td>
-                                <td>{formatPrice(price.close)}</td>
-                                <td>{formatVolume(price.volume)}</td>
-                                <td className={changeColor(price.changePercent)}>
+                            <TableRow key={price.date}>
+                                <TableCell>{price.date}</TableCell>
+                                <TableCell className="text-right">{formatPrice(price.close)}</TableCell>
+                                <TableCell className="text-right">{formatVolume(price.volume)}</TableCell>
+                                <TableCell className={`text-right ${changeColor(price.changePercent)}`}>
                                     {formatPercent(price.changePercent)}
-                                </td>
-                            </tr>
+                                </TableCell>
+                            </TableRow>
                         ))}
-                    </tbody>
-                </table>
+                    </TableBody>
+                </Table>
             )}
         </main>
     );
