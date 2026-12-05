@@ -4,18 +4,46 @@ import { STOCKS } from "@/lib/stocks";
 import StockCard from "@/components/StockCard";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+
+// unique categories from the stock list, with "All" first
+const categories = ["All", ...new Set(STOCKS.map((s) => s.category))];
 
 export default function StockBrowser() {
     const [query, setQuery] = useState("");
+    const [category, setCategory] = useState("All"); // selected filter, starts on all
 
     // query is case insensitive and matches either the stock symbol or name
     const q = query.trim().toLowerCase();
     const filtered = STOCKS.filter(
-        (s) => s.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)
+        (s) => 
+            (category === "All" || s.category === category) &&  // filter by category first
+            (s.symbol.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)) // filter by query second
     );
 
     return (
         <div>
+            {/* category filter buttons */}
+            <ToggleGroup
+                value={[category]} // toggle group uses an array, so wrap the one selected category
+                onValueChange={(value) => {
+                    // ignore clicking the selected button again so one is always selected
+                    if (value.length > 0) setCategory(value[0]);
+                }}
+                variant="outline"
+                className="mb-4 flex-wrap"
+            >
+                {categories.map((c) => (
+                    <ToggleGroupItem
+                        key={c}
+                        value={c}
+                        className="rounded-full px-4 aria-pressed:border-primary aria-pressed:bg-primary/10 aria-pressed:text-foreground" // cyan when selected
+                    >
+                        {c}
+                    </ToggleGroupItem>
+                ))}
+            </ToggleGroup>
+
             <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
