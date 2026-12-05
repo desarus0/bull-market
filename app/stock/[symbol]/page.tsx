@@ -12,6 +12,11 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
     const stock = STOCKS.find((s) => s.symbol === symbol);
     if (!stock) notFound();
 
+    // no need for a catch since error page handles it already
+    // process this request first since price data is essential
+    const prices = await getDailyPrices(symbol);
+
+    // process this request second since the overview is not as essential
     let overview: CompanyOverview | null = null;
     try {
         overview = await getOverview(symbol);
@@ -19,8 +24,6 @@ async function StockDetails({ params }: { params: Promise<{ symbol: string }> })
         // fall back to N/A so page doesn't crash
     }
 
-    // no need for a catch since error page handles it already
-    const prices = await getDailyPrices(symbol);
     return (
         <main>
             <h1>Stock Details for {symbol}</h1>
